@@ -49,21 +49,21 @@ Download links use the stable app ID. Portuguese uses the Brazil storefront and 
 
 ## Deployment
 
-DigitalOcean App Platform serves `https://psicontrole.app.br` from `main`. The GitHub source should use `deploy_on_push: true`. GitHub Pages is a legacy fallback for released app versions that still reference it. Use the production domain for new app and store links.
+DigitalOcean App Platform serves `https://psicontrole.app.br` from `main`. The `psicontrole-app` production spec is tracked in [`.do/app.yaml`](.do/app.yaml) and sets `deploy_on_push: true` for `desogab/psicontrole-legal`. GitHub Pages is a legacy fallback for released app versions that still reference it. Use the production domain for new app and store links.
 
 1. Before merging, run `python3 scripts/check_site.py`. It checks the local routes, assets, fragments, language links, sitemap, and the structure and effective dates of the legal pages. Review the meaning of all four translations separately.
 2. For legal changes, confirm the final effective date in all eight documents, including the visible date and the `<time datetime>` value. Publish by merging into `main` after explicit operator approval.
 3. With `doctl` installed, authenticate locally using `doctl auth init`. Keep credentials in the local CLI configuration. Find the production app and check the deployment triggered by the merge:
 
    ```sh
-   doctl apps list --format ID,Spec.Name,DefaultIngress
+   APP_ID=04c03af2-56f7-49ac-87cf-37fcf43ebe34
    doctl apps get "$APP_ID" --format ID,DefaultIngress,ActiveDeployment.ID,InProgressDeployment.ID
    doctl apps list-deployments "$APP_ID" --format ID,Cause,Phase,Created
    ```
 
-   Set `APP_ID` to the ID of the app with the `psicontrole.app.br` domain. Verify that the deployment is active, corresponds to the `main` commit, and serves all 12 localized routes. Also check `/`, `/robots.txt`, and `/sitemap.xml`.
+   Verify that the deployment is active, that its cause names the `main` commit, and that the published routes respond. Check `/` and each locale's landing page, privacy policy, and terms. When a change adds or updates `robots.txt` or `sitemap.xml`, check those routes too.
 
-4. To track the production configuration, export it with `doctl apps spec get "$APP_ID"`. Confirm the GitHub repo, branch, and `deploy_on_push` setting in the export. Review the output for secrets before recording it in `.do/app.yaml`. Saving a spec in the DigitalOcean dashboard triggers a deploy, so apply production changes after operator approval.
+4. To refresh the tracked spec, read production with `doctl apps spec get "$APP_ID"` and compare the result with `.do/app.yaml`. Confirm the repository, branch, and `deploy_on_push` setting, and review the export for credentials before committing it. Saving a spec in the DigitalOcean dashboard triggers a deploy, so apply production changes after operator approval.
 
 ### Store links and release coordination
 
