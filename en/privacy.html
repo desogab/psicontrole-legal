@@ -7,7 +7,7 @@
   <title>Privacy Policy — PsiControle</title>
   <meta name="description" content="PsiControle Privacy Policy. Understand where your data is kept, how it is protected, and how to delete it.">
   <link rel="icon" href="../assets/img/brand/app-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=20260716">
+  <link rel="stylesheet" href="../styles.css?v=20261127">
   <link rel="stylesheet" href="../legal-appearance.css?v=20261022">
   <!-- seo:start -->
   <link rel="canonical" href="https://psicontrole.app.br/en/privacy.html">
@@ -34,7 +34,7 @@
         <a href="terms.html">Terms</a>
       </div>
       <div class="lang-switch" aria-label="Language">
-        <a href="privacy.html" class="lang-active" lang="en">EN</a>
+        <a href="privacy.html" class="lang-active" lang="en" aria-current="page">EN</a>
         <a href="../es-ES/privacy.html" lang="es-ES" title="Español (España)">ES-ES</a>
         <a href="../es-419/privacy.html" lang="es-419" title="Español (Latinoamérica)">ES-419</a>
         <a href="../pt-BR/privacy.html" lang="pt-BR">PT-BR</a>
@@ -46,24 +46,26 @@
 <main id="content" class="legal-main">
   <div class="legal-hero">
     <h1>Privacy Policy</h1>
-    <span class="effective-date">Effective Date: October 10, 2026</span>
+    <span class="effective-date">Effective Date: <time datetime="2026-11-27">November 27, 2026</time></span>
   </div>
 
   <div class="legal-card">
     <section class="legal-section">
       <h2>About This Policy</h2>
       <p>PsiControle helps you organize patients, appointments, and financial information. This policy explains where your data is kept, how it is protected, and the choices you can make.</p>
+      <p>This policy applies to PsiControle on iPhone, Mac, and Android. Feature availability depends on the platform and app version.</p>
     </section>
 
     <section class="legal-section">
       <h2>Your Data Starts on This Device</h2>
       <p>The app keeps the information you enter, such as patients, appointments, appointment series, documents, addresses, notes, reminders, payments, payment status, and your settings.</p>
-      <p>Your data stays on the device until you choose to use iCloud. Versions before 1.0.8 do not offer iCloud syncing. Updating the app keeps your data and does not turn syncing on automatically. This data is not sent to the developer’s servers.</p>
+      <p>Data stays on your device by default, and the developer does not receive it. On iPhone, iCloud syncing is available starting with version 1.0.8. On Mac, use a compatible release. Updating the app does not turn syncing on. On Android, the app does not sync its database between devices. To move your data to another device, see “Backups and Exported Files.”</p>
     </section>
 
     <section class="legal-section">
       <h2>You Choose Whether to Use iCloud</h2>
-      <p>Starting with version 1.0.8, you can turn on syncing in PsiControle Settings after reading and confirming the explanation shown. Fully close and reopen the app to apply turning syncing on or off.</p>
+      <h3>On iPhone and Mac</h3>
+      <p>You can turn on syncing in PsiControle Settings after reading and confirming the explanation shown. Fully close and reopen the app to apply turning syncing on or off.</p>
       <p>With syncing on, your patients, appointments, appointment series, documents, addresses, notes, reminders, and financial information are also saved in a private area of your Apple Account’s iCloud. This includes data you have already entered.</p>
       <p>You can use this data on other devices with a compatible version of PsiControle and the same Apple Account. The development team and others responsible for PsiControle cannot access the contents of this private area. Other app users cannot access your records either.</p>
       <p>Your settings, permissions, and device unlock method stay on that device. If you use a different account for App Store purchases, it does not change the iCloud account where your data is saved.</p>
@@ -73,22 +75,30 @@
 
     <section class="legal-section">
       <h2>Clinical notes</h2>
+      <h3>On iPhone and Mac</h3>
       <p>You can create and edit clinical notes linked to patients and appointments. When syncing is enabled for the same authorized Apple Account, your notes are available on your other devices with PsiControle. Titles, formatted text, patient or appointment context, and versions stay with the note.</p>
+      <p>Earlier notes are migrated once to preserve their text when you update to a version with the new clinical notes.</p>
       <p>You can choose to use iCloud on either device. It covers all app data, including notes, without a separate permission. Valid permission already verified for the same account does not need to be granted again. Sending and receiving may take time, and available content does not guarantee that all data has arrived.</p>
       <p>Without syncing, each device lets you write and edit notes locally without requiring an Apple Account. The libraries remain independent, and you maintain any correspondence between them. Earlier notes presented as local begin syncing only after a verified association with the account and patient; when the association is uncertain, you must make a choice. Matching names are not enough to associate records. Originals, their versions, and local keys are preserved.</p>
       <p>Local saving does not depend on an upload finishing. Concurrent edits preserve alternatives and versions; when they cannot be combined safely, the app asks you to compare and choose. Changes and deletions may reach other authorized devices. Changing accounts hides content bound to the previous account; independent local work remains available.</p>
+      <h3>On Android</h3>
+      <p>Clinical notes linked to patients and appointments have a version history. Older plain-text observations are migrated to encrypted notes on the device.</p>
     </section>
 
     <section class="legal-section">
       <h2>How Your Data Is Protected</h2>
-      <p>Data saved on your device uses iOS protection. In versions with unified notes, the local notes library is also encrypted with a system-protected, device-only key; that key is not synced. Data sent to iCloud is protected by encryption while being sent and while stored by Apple.</p>
+      <h3>On iPhone and Mac</h3>
+      <p>Data saved on your device uses the protections of iOS or macOS, depending on the device. In versions with unified notes, the local notes library is also encrypted with a system-protected, device-only key; that key is not synced. Data sent to iCloud is protected by encryption while being sent and while stored by Apple.</p>
       <p>For extra protection of synced content, you can enable Advanced Data Protection in your Apple Account settings. It provides end-to-end protection: only your trusted devices can read this content. Apple cannot read it. PsiControle does not check or enable this option, and it is not required to use syncing.</p>
       <p>Apple also keeps information needed for syncing to work, such as record identifiers and the connections between records. This operational information does not have the same end-to-end protection applied to the content.</p>
       <p><a href="https://support.apple.com/102651">Learn how Apple protects iCloud data</a>.</p>
+      <h3>On Android</h3>
+      <p>Clinical notes use AES-256-GCM encryption with a device-bound, non-exportable key held in Android Keystore. The rest of the database stays in the app’s private storage and uses Android’s storage protection. The optional app lock uses biometrics or the device credential.</p>
     </section>
 
     <section class="legal-section">
       <h2>Turning Off Syncing or Changing Accounts</h2>
+      <h3>On iPhone and Mac</h3>
       <p>Turning off syncing in PsiControle Settings keeps your data on the device and in iCloud. Fully close and reopen the app to stop syncing. Until then, changes may still be sent or received.</p>
       <p>If you turn syncing back on, changes made while it was off, including deletions, may reach iCloud and your other devices. Turning syncing back on does not automatically recover deleted data.</p>
       <p>Before signing out of your Apple Account, switching accounts, or turning off PsiControle’s iCloud access in your device’s Settings, export data you want to keep. These actions may delete data from this device, including changes that have not reached iCloud.</p>
@@ -96,62 +106,79 @@
 
     <section class="legal-section">
       <h2>Importing and Exporting Data</h2>
+      <h3>On iPhone and Mac</h3>
       <p>You can import records from a CSV file, a spreadsheet format. The file is read on your device and may include names, contact details, record status, document information, and addresses. In versions with unified notes, this importer accepts registration details only: notes or observations columns do not populate clinical notes.</p>
       <p>You can also export data in the formats offered by the app. The file is created on your device and sent only to the location or service you choose in the device’s sharing or save options. After that, its protection and storage depend on that destination.</p>
       <p>In versions with unified notes, individual and all-patient data exports include the clinical notes and versions available in the selected, authorized library, with their content and context. These files provide access to your data; they are not a notes restoration or syncing mechanism. Creating them does not prove that all changes from other devices have arrived.</p>
+      <h3>On Android</h3>
+      <p>CSV import accepts only profile information. Notes and observation columns are ignored. You can export data as CSV or JSON. A full JSON export includes clinical notes and their history in a readable format. On compatible versions, you can also export a password-encrypted file.</p>
     </section>
 
     <section class="legal-section">
       <h2>Calendar and Notifications</h2>
+      <h3>On iPhone and Mac</h3>
       <p>Calendar sync is optional. Full Calendar access is used only to create, update, and remove PsiControle appointment events in a dedicated or user-selected calendar.</p>
       <p>The app does not import, store, or display the user's personal calendar events.</p>
       <p>By default, calendar events and notifications use neutral text without patient name, notes, phone, email, document, or appointment type.</p>
       <p>Notifications are used only for appointment reminders or app-related reminders configured by the user.</p>
+      <h3>On Android</h3>
+      <p>You can add appointment and reminder events to a local PsiControle calendar or a calendar you choose. The local calendar stays on your device. If your chosen calendar is linked to an account such as Google or Exchange, the provider may sync those events according to the account settings. The app does not import or display personal events. Calendar events use neutral wording by default. A patient’s name appears only if you enable that option.</p>
+      <p>Local notifications cover appointments, reminders and, where applicable, subscription renewals or repeated backup failures. The system can reschedule alerts after the device restarts.</p>
     </section>
 
     <section class="legal-section">
-      <h2>Siri, Shortcuts, and Device Search</h2>
+      <h2>System Integrations</h2>
+      <h3>On iPhone and Mac</h3>
       <p>You can choose to use Siri and Shortcuts for tasks such as checking your schedule, creating or completing appointments, and recording payments.</p>
-      <p>These Apple features receive or show the information needed to carry out your request. Reading or changing clinical data requires confirming your identity on the device, according to the protection configured in the app and iOS.</p>
+      <p>These Apple features receive or show the information needed to carry out your request. On platforms that offer the integration, reading or changing clinical data requires confirming your identity according to your app and system settings.</p>
       <p>You can also allow patients to appear in Siri and Spotlight, the device’s search feature. This option can be turned off in PsiControle Settings. When on, the system receives information to find the record, such as the patient’s name and a code that identifies the record.</p>
+      <p>iPhone widgets can show today’s schedule, the next appointment, and the month’s received payments. Depending on your privacy settings, they may also show patient names, previews of appointment notes, and financial amounts.</p>
+      <p>On compatible iPhone devices and versions, you can ask Apple Intelligence to organize an appointment note and suggest administrative actions. Processing takes place on the device, and you review the result before applying it.</p>
+      <h3>On Android</h3>
+      <p>Android widgets can show today’s schedule, the next appointment, or the month’s received payments. Patient names are hidden by default and appear only in widgets where you enable them. App icon shortcuts offer actions without displaying patient data.</p>
     </section>
 
     <section class="legal-section">
       <h2>Subscriptions</h2>
-      <p>Apple processes subscriptions and payment details through the App Store. PsiControle receives access confirmation to check whether you can use subscription features.</p>
+      <p>On iPhone and Mac, Apple processes subscriptions and payment data through the App Store. On Android, Google processes billing through Google Play. PsiControle receives the purchase information it needs to verify access from the store. When a previously purchased subscription stops providing access, you can still view and export your data in read-only mode.</p>
     </section>
 
     <section class="legal-section">
       <h2>Collection and Tracking</h2>
-      <p>PsiControle does not include its own tools to analyze your usage or track you across apps and websites. Your data is not sold or shared with third parties for advertising or analytics.</p>
-      <p>When you choose to use Calendar, notifications, Siri, Shortcuts, device search, subscriptions, iCloud, backups, or export, the necessary information is provided to Apple features or the destination you choose.</p>
+      <p>The developer does not collect personal or clinical data from the app. PsiControle does not include analytics, advertising, or tracking SDKs. Your data is neither sold nor shared for advertising or analytics. Optional features can use system integrations or send the information they need to a service or destination you choose, as described in this policy.</p>
     </section>
 
     <section class="legal-section">
-      <h2>Statistics Provided by Apple</h2>
+      <h2>Statistics Provided by the Stores</h2>
       <p>Depending on your Apple sharing settings, Apple may provide the developer with general statistics, such as download counts, app usage, subscriptions, and crashes. These statistics do not give access to the clinical and financial records kept in your private iCloud area.</p>
+      <p>On Android, Google Play may provide aggregate statistics such as installs, crashes, and app-not-responding events (Android vitals), depending on your device’s sharing settings. These statistics do not provide access to clinical or financial records.</p>
     </section>
 
     <section class="legal-section">
       <h2>Backups and Exported Files</h2>
-      <p>A device backup is a safety copy managed by iOS according to your Apple Account settings. It is separate from PsiControle syncing. The app does not check whether this backup exists, is complete, or can be recovered.</p>
+      <p>On iPhone, iOS manages the device backup according to your Apple Account settings. It is separate from PsiControle syncing. The app does not check whether this backup exists, is complete, or can be recovered.</p>
+      <p>On Android, system backups exclude the app’s data, both for cloud backup and device-to-device transfer. Compatible versions offer a separate, optional in-app backup, which is off by default. You choose a password and a file destination with Android’s picker, such as your device or a cloud storage provider. The app encrypts the copy before writing it to that destination. You can back up manually or schedule automatic backups. Restoring requires your password, which the developer cannot recover.</p>
       <p>Deleting data in PsiControle does not delete files you have already exported, copies you have shared, or earlier backups. You need to manage these copies where you saved them.</p>
     </section>
 
     <section class="legal-section">
       <h2>Where Your Data Is Shared</h2>
-      <p>Patient, appointment, document, address, and note data is not sent to the developer’s servers. When you turn on syncing, you authorize this data to be saved in Apple’s iCloud. Other optional features and exports use the services or destinations you choose.</p>
+      <p>Patient, appointment, document, address, and note data is not sent to the developer’s servers.</p>
+      <p>On iPhone and Mac, turning on iCloud authorizes storage in the private area of your Apple Account. On Android, the app uses an internet connection for Google Play Billing. The calendar, export, and backup providers you choose may transmit or store events and files through their own services.</p>
     </section>
 
     <section class="legal-section">
       <h2>Keeping or Deleting Your Data</h2>
-      <p>Clinical and financial records are not automatically deleted after a set period. They stay on the device and, if you use syncing, in iCloud until you delete them or a system action removes them.</p>
-      <p>On iPhone, you can delete records inside the app. With syncing on, these deletions are also sent to iCloud and your other devices when possible. Deleting a record on this device does not mean deleting all app data in iCloud: some data may not have reached this device yet.</p>
+      <p>Clinical and financial records have no automatic deletion deadline. You can delete records in the app. On iPhone and Mac, when syncing is on, deletions can reach other devices and iCloud when possible. Records that have not reached this device may still be on other devices or in iCloud.</p>
+      <h3>On iPhone and Mac</h3>
       <p>PsiControle offers optional iCloud syncing. To manage or delete data saved in the cloud, use your Apple Account settings: tap your name, then iCloud and the storage section; look for PsiControle and review the options provided by the system. Names and options may vary by system version.</p>
       <p>Before deleting, export a copy of important data and turn off PsiControle syncing on all devices. Close and reopen the app on each one. Deletion through Apple Settings can affect data on connected devices and cannot be undone. PsiControle does not guarantee that a local copy will be kept. If syncing resumes, data still on other devices may be uploaded to iCloud again.</p>
       <p><a href="https://support.apple.com/guide/icloud/mm62d92d6b3e/icloud">See Apple’s guidance on app data</a>. Exported files and independent backups are separate copies and must be managed where they were saved.</p>
-      <p>Turning off syncing or removing the app does not automatically delete data saved in iCloud. On iPhone, deleting the app removes its local data; offloading it while keeping documents and data is a different option. Exported files, backups, and external copies must be managed separately.</p>
-      <p>Deleting data or removing the app does not cancel your subscription. Cancellation is managed in your Apple Account’s subscription settings.</p>
+      <p>Turning off syncing or removing the app does not automatically delete data saved in iCloud. On iPhone, deleting the app removes its local data. Offloading it keeps documents and data. On Mac, removing the app may leave documents and data on the device. Exported files, backups, and external copies must be managed separately.</p>
+      <h3>On Android</h3>
+      <p>Go to <strong>Settings &gt; Apps &gt; PsiControle &gt; Clear storage</strong> (the label may vary) or uninstall the app to delete local data and the clinical notes key. Exported files, in-app backups, and events saved to external calendars remain in the destinations you chose and must be deleted there.</p>
+      <h3>Subscription</h3>
+      <p>Deleting data or removing the app does not cancel your subscription. Manage it on the App Store or Google Play, depending on where you purchased it.</p>
     </section>
 
     <section class="legal-section">
@@ -179,7 +206,7 @@
         <img src="../assets/img/brand/brand-mark.png" alt="" width="34" height="34" loading="lazy">
         <span>PsiControle</span>
       </a>
-      <p>Clinical scheduling, patients, and receivables on your iPhone.</p>
+      <p>Clinical scheduling, patients, and received payments.</p>
     </div>
     <div class="footer-meta">
       <div class="footer-links">
