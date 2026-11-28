@@ -826,6 +826,15 @@ code {
   font-size: 1.13rem;
 }
 
+.legal-section h3 {
+  margin: 16px 0 6px;
+  font-size: 1rem;
+}
+
+.legal-section h2 + h3 {
+  margin-top: 0;
+}
+
 .legal-section p {
   margin-bottom: 10px;
 }

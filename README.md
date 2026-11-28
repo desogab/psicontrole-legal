@@ -1,6 +1,6 @@
 # PsiControle Landing Page
 
-Static trilingual landing and legal site for **PsiControle**, a native iOS app for organizing patients, schedules, recurring appointments, reminders, finances, Siri/Shortcuts workflows, and optional Calendar integration.
+Static multilingual site for **PsiControle**. The landing pages showcase the iPhone app. The privacy policy and terms cover iPhone, Mac, and Android according to feature availability on each platform.
 
 ## Routes
 
@@ -10,12 +10,16 @@ Static trilingual landing and legal site for **PsiControle**, a native iOS app f
 | `/pt-BR/` | Portuguese landing page |
 | `/en/` | English landing page |
 | `/es-ES/` | Spanish (Spain) landing page |
+| `/es-419/` | Latin American Spanish landing page |
 | `/pt-BR/privacy.html` | Portuguese Privacy Policy |
 | `/pt-BR/terms.html` | Portuguese Terms of Use |
 | `/en/privacy.html` | English Privacy Policy |
 | `/en/terms.html` | English Terms of Use |
 | `/es-ES/privacy.html` | Spanish (Spain) Privacy Policy |
 | `/es-ES/terms.html` | Spanish (Spain) Terms of Use |
+| `/es-419/privacy.html` | Latin American Spanish Privacy Policy |
+| `/es-419/terms.html` | Latin American Spanish Terms of Use |
+| `/sitemap.xml` | Sitemap with `hreflang` alternates for every localized page |
 
 ## App Store Link
 
@@ -26,11 +30,12 @@ Set the localized download URLs in one place:
 window.PSICONTROLE_CONFIG = {
   APP_STORE_URL_EN: "https://apps.apple.com/us/app/id6772772414",
   APP_STORE_URL_PT_BR: "https://apps.apple.com/br/app/id6772772414",
-  APP_STORE_URL_ES_ES: "https://apps.apple.com/app/id6772772414"
+  APP_STORE_URL_ES_ES: "https://apps.apple.com/app/id6772772414",
+  APP_STORE_URL_ES_419: "https://apps.apple.com/app/id6772772414"
 };
 ```
 
-Download links use the stable app ID rather than a title that can change. Portuguese uses the Brazil storefront, English uses the US storefront, and Spanish uses the international link because the Spain storefront currently returns a missing page. App availability still depends on the visitor’s App Store account region. Each download button has the same URL in its HTML so it remains usable without JavaScript. The script selects the configured URL from the current page language.
+Download links use the stable app ID. Portuguese uses the Brazil storefront and English uses the US storefront. The Spanish pages use the international link because availability varies by country, and the Latin American page serves multiple storefronts. Each download button keeps its fallback URL in the HTML so it works without JavaScript.
 
 ## Tech
 
@@ -44,12 +49,26 @@ Download links use the stable app ID rather than a title that can change. Portug
 
 ## Deployment
 
-- Production: `https://psicontrole.app.br`
-- Hosting: DigitalOcean App Platform
-- Source: automatic deployments from the `main` branch
-- GitHub Pages is a legacy fallback, not the production environment. Do not use
-  its URLs in the app or App Store metadata, and do not disable it while a
-  released app version still references those URLs.
+DigitalOcean App Platform serves `https://psicontrole.app.br` from `main`. The `psicontrole-app` production spec is tracked in [`.do/app.yaml`](.do/app.yaml) and sets `deploy_on_push: true` for `desogab/psicontrole-legal`. GitHub Pages is a legacy fallback for released app versions that still reference it. Use the production domain for new app and store links.
+
+1. Before merging, run `python3 scripts/check_site.py`. It checks the local routes, assets, fragments, language links, sitemap, and the structure and effective dates of the legal pages. Review the meaning of all four translations separately.
+2. For legal changes, confirm the final effective date in all eight documents, including the visible date and the `<time datetime>` value. Publish by merging into `main` after explicit operator approval.
+3. With `doctl` installed, authenticate locally using `doctl auth init`. Keep credentials in the local CLI configuration. Find the production app and check the deployment triggered by the merge:
+
+   ```sh
+   APP_ID=04c03af2-56f7-49ac-87cf-37fcf43ebe34
+   doctl apps get "$APP_ID" --format ID,DefaultIngress,ActiveDeployment.ID,InProgressDeployment.ID
+   doctl apps list-deployments "$APP_ID" --format ID,Cause,Phase,Created
+   ```
+
+   Verify that the deployment is active, that its cause names the `main` commit, and that the published routes respond. Check `/` and each locale's landing page, privacy policy, and terms. When a change adds or updates `robots.txt` or `sitemap.xml`, check those routes too.
+
+4. To refresh the tracked spec, read production with `doctl apps spec get "$APP_ID"` and compare the result with `.do/app.yaml`. Confirm the repository, branch, and `deploy_on_push` setting, and review the export for credentials before committing it. Saving a spec in the DigitalOcean dashboard triggers a deploy, so apply production changes after operator approval.
+
+### Store links and release coordination
+
+- After the `es-419` routes are live, update `Constants.Legal.privacyPolicyURL(locale:)` in `desogab/psicontrole` so `es-419` and Latin American regional locales such as `es-MX` open `/es-419/privacy.html`. Keep `es-ES` on its existing route. Update privacy, support, and marketing in the Spanish (Mexico) App Store localization.
+- Before the Android release, compare the privacy policy with the Data safety answers for the submitted build. Account for optional calendar events, exports, and encrypted backups written to user-chosen providers, as well as Play Billing. The Android system backup and device transfer remain disabled. The privacy policy URL for Play Console is `https://psicontrole.app.br/pt-BR/privacy.html`.
 
 ## Local Preview
 
@@ -75,5 +94,4 @@ Set real, approved custom product page URLs in `assets/js/config.js` under `CPP_
 
 To update the demonstration, replace each locale's `demo.mp4`, `poster.jpg`, and `captions.vtt` together, then align the transcript in the corresponding landing page. Use authorized app recordings with fictional data, preserve the iPhone interface, and review the local preview before committing.
 
-Pushing `feature/static-website` updates the review branch. Merging its pull request into `main` triggers the existing DigitalOcean deployment.
 <!-- campaign:end -->
