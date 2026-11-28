@@ -65,3 +65,17 @@
     --color-border-strong: #8c9aa7;
   }
 }
+
+/* Listas nas seções legais (ex.: "No Android" na política de privacidade). */
+.legal-section ul {
+  margin: 0 0 10px;
+  padding-left: 1.25rem;
+}
+
+.legal-section li {
+  margin-bottom: 8px;
+}
+
+.legal-section li:last-child {
+  margin-bottom: 0;
+}
