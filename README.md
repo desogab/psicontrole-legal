@@ -1,6 +1,6 @@
 # PsiControle Landing Page
 
-Static multilingual landing and legal site for **PsiControle**, a native iOS app for organizing patients, schedules, recurring appointments, reminders, finances, Siri/Shortcuts workflows, and optional Calendar integration.
+Static multilingual landing and legal site for **PsiControle**, a native iPhone and Mac app for organizing patients, schedules, recurring appointments, reminders, finances, Siri/Shortcuts workflows, and optional Calendar integration.
 
 ## Routes
 

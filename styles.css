@@ -2046,3 +2046,34 @@ h3 {
 video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline-offset: 5px; }
 @media (max-width: 700px) { .demo-section { grid-template-columns: minmax(0, 1fr); gap: 24px; } .product-demo { max-width: 310px; justify-self: center; } }
 /* campaign:end */
+
+/* Mac app section (1.1.0): a real window capture, not a phone frame. */
+/* A window capture needs more room than a phone; stacks like the others on narrow screens. */
+.split-section.reverse.mac-section {
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+}
+
+.split-media.mac-media {
+  width: 100%;
+}
+
+@media (max-width: 1040px) {
+  .split-section.reverse.mac-section {
+    grid-template-columns: 1fr;
+  }
+}
+
+.mac-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1440 / 900;
+  border-radius: 12px;
+  box-shadow: 0 18px 48px rgba(23, 33, 43, 0.18), 0 0 0 1px rgba(23, 33, 43, 0.08);
+}
+
+.mac-note {
+  margin-top: 14px;
+  color: var(--color-secondary);
+  font-size: 0.95rem;
+}
