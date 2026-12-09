@@ -2049,8 +2049,9 @@ video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline
 
 /* Mac app section (1.1.0): a real window capture, not a phone frame. */
 /* A window capture needs more room than a phone; stacks like the others on narrow screens. */
-.split-section.reverse.mac-section {
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+/* Since 1.2.0 the Notes section precedes it, so the copy sits first to keep sections alternating. */
+.split-section.mac-section {
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
 }
 
 .split-media.mac-media {
@@ -2058,7 +2059,7 @@ video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline
 }
 
 @media (max-width: 1040px) {
-  .split-section.reverse.mac-section {
+  .split-section.mac-section {
     grid-template-columns: 1fr;
   }
 }
@@ -2076,4 +2077,11 @@ video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline
   margin-top: 14px;
   color: var(--color-secondary);
   font-size: 0.95rem;
+}
+
+/* Free plan note next to the hero download badge (1.2.0). */
+.download-note {
+  margin-top: 12px;
+  color: var(--color-secondary);
+  font-size: 0.9rem;
 }
