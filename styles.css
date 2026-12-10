@@ -730,6 +730,10 @@ code {
   text-align: center;
 }
 
+.final-cta .section-actions {
+  justify-content: center;
+}
+
 .final-cta h2 {
   max-width: 620px;
   margin-bottom: 12px;
