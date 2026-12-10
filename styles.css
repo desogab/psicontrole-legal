@@ -730,10 +730,6 @@ code {
   text-align: center;
 }
 
-.final-cta .section-actions {
-  justify-content: center;
-}
-
 .final-cta h2 {
   max-width: 620px;
   margin-bottom: 12px;
@@ -2036,7 +2032,63 @@ h3 {
 }
 /* campaign:start */
 .demo-link { color: var(--color-primary-strong); font-weight: 600; text-underline-offset: 5px; }
-.hero-actions { align-items: center; flex-wrap: wrap; }
+.hero-actions {
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.store-badges {
+  --store-badge-height: 48px;
+  --store-badge-width: 162px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+}
+
+.store-badges .app-store-badge,
+.google-play-badge {
+  width: var(--store-badge-width);
+  height: var(--store-badge-height);
+}
+
+.store-badges .app-store-badge {
+  min-height: 0;
+  gap: 8px;
+  padding: 0 10px;
+  border-radius: 7px;
+  box-shadow: none;
+}
+
+.store-badges .app-store-glyph { width: 28px; height: 28px; }
+.store-badges .app-store-preline { font-size: 0.7rem; }
+.store-badges .app-store-store { font-size: 1.2rem; }
+
+.google-play-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+
+/* The English PNG has more transparent margin. Match the visible heights. */
+.google-play-badge img {
+  position: absolute;
+  display: block;
+  height: calc(100% * 250 / 192);
+  width: auto;
+  max-width: none;
+  pointer-events: none;
+}
+
+.google-play-badge:lang(en) img { height: calc(100% * 250 / 168); }
+.final-cta .store-badges { justify-content: center; }
+.final-cta p.store-region { margin: 10px 0 0; font-size: 0.875rem; }
+
+@media (max-width: 700px) {
+  .hero-actions { align-items: center; }
+  .store-badges { justify-content: center; }
+}
 .demo-section { display: grid; grid-template-columns: minmax(0, 1fr) minmax(240px, 340px); align-items: center; gap: clamp(32px, 7vw, 100px); }
 .demo-copy h2 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.12; letter-spacing: -.035em; }
 .demo-copy > p { max-width: 560px; }
