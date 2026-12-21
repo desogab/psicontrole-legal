@@ -22,6 +22,19 @@
     }
   }
 
+  // One "ES" in the switcher: Spain or Latin America from the saved choice, else the browser's region
+  // (the footer keeps both variants for anyone who wants the other one).
+  document.querySelectorAll(".lang-switch a[data-es-es-href]").forEach((link) => {
+    let saved = "";
+    try { saved = String(localStorage.getItem(languageStorageKey) || "").toLowerCase(); } catch (error) { saved = ""; }
+    const browser = String((navigator.languages && navigator.languages[0]) || navigator.language || "").toLowerCase();
+    const spain = saved === "es-es" || (saved !== "es-419" && (browser === "es" || browser.startsWith("es-es")));
+    if (spain) {
+      link.setAttribute("href", link.getAttribute("data-es-es-href"));
+      link.setAttribute("lang", "es-ES");
+    }
+  });
+
   document.querySelectorAll(".lang-switch a[lang]").forEach((link) => {
     const linkLanguage = normalizeLanguage(link.lang) || "en";
 
@@ -129,4 +142,15 @@
 
     revealItems.forEach((item) => revealObserver.observe(item));
   }
+})();
+
+// 1.3.0: the demo's poster follows the system appearance, like its <source media> videos.
+(function () {
+  var video = document.querySelector("video[data-poster-dark]");
+  if (!video || !window.matchMedia) return;
+  var light = video.getAttribute("poster");
+  var query = window.matchMedia("(prefers-color-scheme: dark)");
+  function apply() { video.setAttribute("poster", query.matches ? video.getAttribute("data-poster-dark") : light); }
+  apply();
+  if (query.addEventListener) query.addEventListener("change", apply);
 })();

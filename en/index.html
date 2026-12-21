@@ -18,6 +18,8 @@
   <link rel="alternate" hreflang="pt-BR" href="https://psicontrole.app.br/pt-BR/">
   <link rel="icon" href="../assets/img/brand/app-icon.png">
   <link rel="stylesheet" href="../styles.css?v=landing-1.2.0">
+  <link rel="stylesheet" href="../landing-appearance.css?v=20261221">
+  <meta name="color-scheme" content="light dark">
   <script src="../assets/js/config.js?v=marketing-v2" defer></script>
   <script src="../assets/js/site.js?v=marketing-v2" defer></script>
 </head>
@@ -41,8 +43,7 @@
 
       <div class="lang-switch" aria-label="Language">
         <a href="./" class="lang-active" lang="en" aria-current="page">EN</a>
-        <a href="../es-ES/" lang="es-ES" title="Español (España)">ES-ES</a>
-        <a href="../es-419/" lang="es-419" title="Español (Latinoamérica)">ES-419</a>
+        <a href="../es-419/" lang="es-419" data-es-es-href="../es-ES/" title="Español">ES</a>
         <a href="../pt-BR/" lang="pt-BR">PT-BR</a>
       </div>
     </div>
@@ -78,6 +79,9 @@
       <div class="hero-visual" aria-label="PsiControle home screen">
         <div class="phone-frame">
           <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/home.avif" type="image/avif">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/home.webp" type="image/webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/home.png" type="image/png">
             <source srcset="../assets/img/en/home.avif" type="image/avif">
             <source srcset="../assets/img/en/home.webp" type="image/webp">
             <img src="../assets/img/en/home.png" alt="PsiControle Home screen with today's appointments and the month's financial summary" width="1320" height="2868" decoding="async" fetchpriority="high">
@@ -132,38 +136,50 @@
     <div class="screenshot-gallery highlight-gallery" tabindex="0" aria-label="App highlights">
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/01-ask.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/01-ask.png" type="image/png">
           <source srcset="../assets/img/en/highlights/01-ask.webp" type="image/webp">
           <img src="../assets/img/en/highlights/01-ask.png" alt="Search answering “What payments are still pending?” with three payments and the total, with fictional data" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/02-today.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/02-today.png" type="image/png">
           <source srcset="../assets/img/en/highlights/02-today.webp" type="image/webp">
           <img src="../assets/img/en/highlights/02-today.png" alt="Home with today's appointments, reminders, and the month" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/03-swipe.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/03-swipe.png" type="image/png">
           <source srcset="../assets/img/en/highlights/03-swipe.webp" type="image/webp">
           <img src="../assets/img/en/highlights/03-swipe.png" alt="Weekly schedule with an appointment swiped to show Reschedule" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/04-dictate.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/04-dictate.png" type="image/png">
           <source srcset="../assets/img/en/highlights/04-dictate.webp" type="image/webp">
           <img src="../assets/img/en/highlights/04-dictate.png" alt="Session note with the Dictate button above the keyboard" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/05-reminders.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/05-reminders.png" type="image/png">
           <source srcset="../assets/img/en/highlights/05-reminders.webp" type="image/webp">
           <img src="../assets/img/en/highlights/05-reminders.png" alt="Scheduled reminders, one repeating every week" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
-          <source srcset="../assets/img/en/highlights/06-finance-dark.webp" type="image/webp">
-          <img src="../assets/img/en/highlights/06-finance-dark.png" alt="Financial in Dark Mode with received and to receive this month" width="660" height="1434" loading="lazy" decoding="async">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/06-finance.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/highlights/dark/06-finance.png" type="image/png">
+          <source srcset="../assets/img/en/highlights/06-finance.webp" type="image/webp">
+          <img src="../assets/img/en/highlights/06-finance.png" alt="Financial with received and to receive this month" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
     </div>
@@ -216,6 +232,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/schedule.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/schedule.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/schedule.png" type="image/png">
           <source srcset="../assets/img/en/schedule.avif" type="image/avif">
           <source srcset="../assets/img/en/schedule.webp" type="image/webp">
           <img src="../assets/img/en/schedule.png" alt="PsiControle weekly schedule with appointments, reminders, and the expected amount" width="1320" height="2868" loading="lazy" decoding="async">
@@ -242,6 +261,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/patients.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/patients.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/patients.png" type="image/png">
           <source srcset="../assets/img/en/patients.avif" type="image/avif">
           <source srcset="../assets/img/en/patients.webp" type="image/webp">
           <img src="../assets/img/en/patients.png" alt="PsiControle patient list with search and filters" width="1320" height="2868" loading="lazy" decoding="async">
@@ -268,6 +290,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/notes.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/notes.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/notes.png" type="image/png">
           <source srcset="../assets/img/en/notes.avif" type="image/avif">
           <source srcset="../assets/img/en/notes.webp" type="image/webp">
           <img src="../assets/img/en/notes.png" alt="A patient's notes list in PsiControle, with each appointment date and fictional data" width="1320" height="2868" loading="lazy" decoding="async">
@@ -296,6 +321,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/financial.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/financial.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/financial.png" type="image/png">
           <source srcset="../assets/img/en/financial.avif" type="image/avif">
           <source srcset="../assets/img/en/financial.webp" type="image/webp">
           <img src="../assets/img/en/financial.png" alt="PsiControle Financial screen with the month's summary, filters, and revenue over the period" width="1320" height="2868" loading="lazy" decoding="async">
@@ -326,6 +354,8 @@
     <figure class="screen-figure split-media mac-media">
       <div class="mac-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/mac-week.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/en/dark/mac-week.png" type="image/png">
           <source srcset="../assets/img/en/mac-week.webp" type="image/webp">
           <img src="../assets/img/en/mac-week.png" alt="PsiControle weekly schedule on Mac, with fictional data" width="1440" height="900" loading="lazy" decoding="async">
         </picture>

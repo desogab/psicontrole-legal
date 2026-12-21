@@ -18,6 +18,8 @@
   <link rel="alternate" hreflang="en" href="https://psicontrole.app.br/en/">
   <link rel="icon" href="../assets/img/brand/app-icon.png">
   <link rel="stylesheet" href="../styles.css?v=landing-1.2.0">
+  <link rel="stylesheet" href="../landing-appearance.css?v=20261221">
+  <meta name="color-scheme" content="light dark">
   <script src="../assets/js/config.js?v=marketing-v2" defer></script>
   <script src="../assets/js/site.js?v=marketing-v2" defer></script>
 </head>
@@ -40,8 +42,7 @@
       </div>
 
       <div class="lang-switch" aria-label="Idioma">
-        <a href="../es-ES/" lang="es-ES" title="Español (España)">ES-ES</a>
-        <a href="../es-419/" lang="es-419" title="Español (Latinoamérica)">ES-419</a>
+        <a href="../es-419/" lang="es-419" data-es-es-href="../es-ES/" title="Español">ES</a>
         <a href="../en/" lang="en">EN</a>
         <a href="./" class="lang-active" lang="pt-BR" aria-current="page">PT-BR</a>
       </div>
@@ -78,6 +79,9 @@
       <div class="hero-visual" aria-label="Tela inicial do PsiControle">
         <div class="phone-frame">
           <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/home.avif" type="image/avif">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/home.webp" type="image/webp">
+            <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/home.png" type="image/png">
             <source srcset="../assets/img/pt-BR/home.avif" type="image/avif">
             <source srcset="../assets/img/pt-BR/home.webp" type="image/webp">
             <img src="../assets/img/pt-BR/home.png" alt="Tela Início do PsiControle com os atendimentos de hoje e o resumo financeiro do mês" width="1320" height="2868" decoding="async" fetchpriority="high">
@@ -114,7 +118,8 @@
       <p class="demo-note" id="demo-note">Grátis para até 7 pacientes, com todas as funções. As perguntas exigem iOS 27 e Apple Intelligence. A gravação utiliza dados fictícios.</p>
       <details><summary>Ler a demonstração</summary><p>Pergunte, e o app responde: “Quais pagamentos estão pendentes?”. Seu dia em uma tela: atendimentos, lembretes e o mês. Remarque com um deslize, ou cancele com opção de desfazer. Dite a nota da sessão; o ditado acontece no próprio aparelho. Grátis para até 7 pacientes; assinatura para mais pacientes, no iPhone e no Mac. A gravação utiliza dados fictícios.</p></details>
     </div>
-    <video class="product-demo" controls playsinline preload="none" poster="../assets/video/pt-BR/poster.jpg" width="886" height="1920" aria-labelledby="demo-title" aria-describedby="demo-note">
+    <video class="product-demo" controls playsinline preload="none" poster="../assets/video/pt-BR/poster.jpg" data-poster-dark="../assets/video/pt-BR/poster-dark.jpg" width="886" height="1920" aria-labelledby="demo-title" aria-describedby="demo-note">
+      <source media="(prefers-color-scheme: dark)" src="../assets/video/pt-BR/demo-dark.mp4" type="video/mp4">
       <source src="../assets/video/pt-BR/demo.mp4" type="video/mp4">
       <track kind="captions" src="../assets/video/pt-BR/captions.vtt" srclang="pt-BR" label="pt-BR">
       <a href="../assets/video/pt-BR/demo.mp4">Seu navegador não reproduz este vídeo. Baixe a demonstração.</a>
@@ -132,38 +137,50 @@
     <div class="screenshot-gallery highlight-gallery" tabindex="0" aria-label="Destaques do app">
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/01-ask.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/01-ask.png" type="image/png">
           <source srcset="../assets/img/pt-BR/highlights/01-ask.webp" type="image/webp">
           <img src="../assets/img/pt-BR/highlights/01-ask.png" alt="Busca respondendo “Quais pagamentos estão pendentes?” com três pagamentos e o total, com dados fictícios" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/02-today.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/02-today.png" type="image/png">
           <source srcset="../assets/img/pt-BR/highlights/02-today.webp" type="image/webp">
           <img src="../assets/img/pt-BR/highlights/02-today.png" alt="Tela Início com os atendimentos de hoje, os lembretes e o mês" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/03-swipe.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/03-swipe.png" type="image/png">
           <source srcset="../assets/img/pt-BR/highlights/03-swipe.webp" type="image/webp">
           <img src="../assets/img/pt-BR/highlights/03-swipe.png" alt="Agenda da semana com um atendimento deslizado mostrando Remarcar" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/04-dictate.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/04-dictate.png" type="image/png">
           <source srcset="../assets/img/pt-BR/highlights/04-dictate.webp" type="image/webp">
           <img src="../assets/img/pt-BR/highlights/04-dictate.png" alt="Nota da sessão com o botão Ditar acima do teclado" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/05-reminders.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/05-reminders.png" type="image/png">
           <source srcset="../assets/img/pt-BR/highlights/05-reminders.webp" type="image/webp">
           <img src="../assets/img/pt-BR/highlights/05-reminders.png" alt="Lembretes programados, um deles repetindo toda semana" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
       <figure class="highlight-card">
         <picture>
-          <source srcset="../assets/img/pt-BR/highlights/06-finance-dark.webp" type="image/webp">
-          <img src="../assets/img/pt-BR/highlights/06-finance-dark.png" alt="Financeiro em modo escuro com recebido e a receber do mês" width="660" height="1434" loading="lazy" decoding="async">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/06-finance.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/highlights/dark/06-finance.png" type="image/png">
+          <source srcset="../assets/img/pt-BR/highlights/06-finance.webp" type="image/webp">
+          <img src="../assets/img/pt-BR/highlights/06-finance.png" alt="Financeiro com recebido e a receber do mês" width="660" height="1434" loading="lazy" decoding="async">
         </picture>
       </figure>
     </div>
@@ -216,6 +233,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/schedule.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/schedule.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/schedule.png" type="image/png">
           <source srcset="../assets/img/pt-BR/schedule.avif" type="image/avif">
           <source srcset="../assets/img/pt-BR/schedule.webp" type="image/webp">
           <img src="../assets/img/pt-BR/schedule.png" alt="Agenda da semana no PsiControle, com atendimentos, lembretes e o valor previsto" width="1320" height="2868" loading="lazy" decoding="async">
@@ -242,6 +262,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/patients.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/patients.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/patients.png" type="image/png">
           <source srcset="../assets/img/pt-BR/patients.avif" type="image/avif">
           <source srcset="../assets/img/pt-BR/patients.webp" type="image/webp">
           <img src="../assets/img/pt-BR/patients.png" alt="Lista de pacientes do PsiControle com busca e filtros" width="1320" height="2868" loading="lazy" decoding="async">
@@ -268,6 +291,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/notes.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/notes.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/notes.png" type="image/png">
           <source srcset="../assets/img/pt-BR/notes.avif" type="image/avif">
           <source srcset="../assets/img/pt-BR/notes.webp" type="image/webp">
           <img src="../assets/img/pt-BR/notes.png" alt="Lista de notas de um paciente no PsiControle, com a data de cada atendimento e dados fictícios" width="1320" height="2868" loading="lazy" decoding="async">
@@ -296,6 +322,9 @@
     <figure class="screen-figure split-media">
       <div class="phone-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/financial.avif" type="image/avif">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/financial.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/financial.png" type="image/png">
           <source srcset="../assets/img/pt-BR/financial.avif" type="image/avif">
           <source srcset="../assets/img/pt-BR/financial.webp" type="image/webp">
           <img src="../assets/img/pt-BR/financial.png" alt="Tela Financeiro do PsiControle com o resumo do mês, filtros e receita do período" width="1320" height="2868" loading="lazy" decoding="async">
@@ -326,6 +355,8 @@
     <figure class="screen-figure split-media mac-media">
       <div class="mac-frame">
         <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/mac-week.webp" type="image/webp">
+          <source media="(prefers-color-scheme: dark)" srcset="../assets/img/pt-BR/dark/mac-week.png" type="image/png">
           <source srcset="../assets/img/pt-BR/mac-week.webp" type="image/webp">
           <img src="../assets/img/pt-BR/mac-week.png" alt="Agenda da semana do PsiControle no Mac, com dados fictícios" width="1440" height="900" loading="lazy" decoding="async">
         </picture>
