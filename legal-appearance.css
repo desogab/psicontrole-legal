@@ -3,8 +3,17 @@
   color-scheme: light dark;
 }
 
+/* The appearance picker (theme.js) sets data-theme; without it the system decides. */
+:root[data-theme="light"] {
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-primary: #a5cbe1;
     --color-primary-strong: #b5d9ed;
     --color-ink: #f2f4f7;
@@ -18,45 +27,96 @@
     --shadow-card: none;
   }
 
-  html,
-  body {
+  :root:not([data-theme="light"]),
+:root:not([data-theme="light"]) body {
     background: var(--color-background);
   }
 
-  .site-header,
-  .site-header.is-scrolled,
-  .site-footer {
+  :root:not([data-theme="light"]) .site-header,
+:root:not([data-theme="light"]) .site-header.is-scrolled,
+:root:not([data-theme="light"]) .site-footer {
     background: var(--color-background);
     border-color: var(--color-border);
     box-shadow: none;
   }
 
-  .legal-card,
-  .lang-switch,
-  .nav-download,
-  code {
+  :root:not([data-theme="light"]) .legal-card,
+:root:not([data-theme="light"]) .lang-switch,
+:root:not([data-theme="light"]) .nav-download,
+:root:not([data-theme="light"]) code {
     background: var(--color-surface);
     border-color: var(--color-border);
   }
 
-  .legal-section {
+  :root:not([data-theme="light"]) .legal-section {
     border-bottom-color: var(--color-border);
   }
 
-  a:focus-visible,
-  button:focus-visible,
-  [tabindex]:focus-visible {
+  :root:not([data-theme="light"]) a:focus-visible,
+:root:not([data-theme="light"]) button:focus-visible,
+:root:not([data-theme="light"]) [tabindex]:focus-visible {
     outline-color: var(--color-primary);
   }
 
-  .skip-link {
+  :root:not([data-theme="light"]) .skip-link {
     color: var(--color-background);
     background: var(--color-ink);
   }
 }
 
+:root[data-theme="dark"] {
+    --color-primary: #a5cbe1;
+    --color-primary-strong: #b5d9ed;
+    --color-ink: #f2f4f7;
+    --color-secondary: #c1cad4;
+    --color-background: #0f141a;
+    --color-mist: #263b49;
+    --color-surface: #1c232b;
+    --color-surface-solid: #1c232b;
+    --color-border: #465360;
+    --color-border-strong: #647b8d;
+    --shadow-card: none;
+  }
+
+:root[data-theme="dark"],
+:root[data-theme="dark"] body {
+    background: var(--color-background);
+  }
+
+:root[data-theme="dark"] .site-header,
+:root[data-theme="dark"] .site-header.is-scrolled,
+:root[data-theme="dark"] .site-footer {
+    background: var(--color-background);
+    border-color: var(--color-border);
+    box-shadow: none;
+  }
+
+:root[data-theme="dark"] .legal-card,
+:root[data-theme="dark"] .lang-switch,
+:root[data-theme="dark"] .nav-download,
+:root[data-theme="dark"] code {
+    background: var(--color-surface);
+    border-color: var(--color-border);
+  }
+
+:root[data-theme="dark"] .legal-section {
+    border-bottom-color: var(--color-border);
+  }
+
+:root[data-theme="dark"] a:focus-visible,
+:root[data-theme="dark"] button:focus-visible,
+:root[data-theme="dark"] [tabindex]:focus-visible {
+    outline-color: var(--color-primary);
+  }
+
+:root[data-theme="dark"] .skip-link {
+    color: var(--color-background);
+    background: var(--color-ink);
+  }
+
+
 @media (prefers-color-scheme: dark) and (prefers-contrast: more) {
-  :root {
+  :root:not([data-theme="light"]) {
     --color-ink: #ffffff;
     --color-secondary: #e3e9ef;
     --color-primary: #c6e7fa;
@@ -65,3 +125,15 @@
     --color-border-strong: #8c9aa7;
   }
 }
+
+@media (prefers-contrast: more) {
+  :root[data-theme="dark"] {
+    --color-ink: #ffffff;
+    --color-secondary: #e3e9ef;
+    --color-primary: #c6e7fa;
+    --color-primary-strong: #c6e7fa;
+    --color-border: #8c9aa7;
+    --color-border-strong: #8c9aa7;
+  }
+}
+

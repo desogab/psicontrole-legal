@@ -17,11 +17,12 @@
   <link rel="alternate" hreflang="es-419" href="https://psicontrole.app.br/es-419/">
   <link rel="alternate" hreflang="en" href="https://psicontrole.app.br/en/">
   <link rel="icon" href="../assets/img/brand/app-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=20261221b">
-  <link rel="stylesheet" href="../landing-appearance.css?v=20261221b">
+  <script src="../assets/js/theme.js?v=20261221c"></script>
+  <link rel="stylesheet" href="../styles.css?v=20261221c">
+  <link rel="stylesheet" href="../landing-appearance.css?v=20261221c">
   <meta name="color-scheme" content="light dark">
-  <script src="../assets/js/config.js?v=20261221b" defer></script>
-  <script src="../assets/js/site.js?v=20261221b" defer></script>
+  <script src="../assets/js/config.js?v=20261221c" defer></script>
+  <script src="../assets/js/site.js?v=20261221c" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -94,8 +95,8 @@
       <track kind="captions" src="../assets/video/es-419/captions.vtt" srclang="es" label="Español">
       <a href="../assets/video/es-419/demo.mp4">Tu navegador no puede reproducir este video. Descarga la demostración.</a>
     </video>
-    <script data-poster-first>/* Dark poster before the first paint (site.js handles later changes). */
-      (function (v) { if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) v.setAttribute("poster", v.getAttribute("data-poster-dark")); })(document.currentScript.previousElementSibling);
+    <script data-poster-first>/* Dark poster before the first paint (theme.js handles later changes). */
+      (function (v) { if (window.psicontroleIsDark && psicontroleIsDark()) v.setAttribute("poster", v.getAttribute("data-poster-dark")); })(document.currentScript.previousElementSibling);
     </script>
   </section>
   <!-- campaign-demo:end -->
