@@ -144,13 +144,34 @@
   }
 })();
 
-// 1.3.0: the demo's poster follows the system appearance, like its <source media> videos.
+// 1.3.0: the demo follows the system appearance, also when it changes with the page open.
+// <source media> only picks the video at load, so a change swaps poster and video here,
+// keeping the time and the play state.
 (function () {
   var video = document.querySelector("video[data-poster-dark]");
   if (!video || !window.matchMedia) return;
-  var light = video.getAttribute("poster");
   var query = window.matchMedia("(prefers-color-scheme: dark)");
-  function apply() { video.setAttribute("poster", query.matches ? video.getAttribute("data-poster-dark") : light); }
+  var light = { poster: video.getAttribute("data-poster-light"), src: (video.querySelector("source:not([media])") || {}).src };
+  var dark = { poster: video.getAttribute("data-poster-dark"), src: (video.querySelector("source[media]") || {}).src };
+  // A change can fire twice; the swap in progress keeps the time and play state it started with.
+  var pending = null;
+  video.addEventListener("loadedmetadata", function () {
+    if (!pending) return;
+    var resume = pending;
+    pending = null;
+    if (resume.time) video.currentTime = resume.time;
+    if (resume.playing) video.play();
+  });
+  function apply() {
+    var pick = query.matches ? dark : light;
+    if (pick.poster) video.setAttribute("poster", pick.poster);
+    var current = pending ? pending.src : video.currentSrc;
+    if (!pick.src || !current || current === pick.src) return;
+    pending = { src: pick.src, time: pending ? pending.time : video.currentTime, playing: pending ? pending.playing : !video.paused };
+    video.src = pick.src;
+    video.load();
+  }
   apply();
   if (query.addEventListener) query.addEventListener("change", apply);
+  else if (query.addListener) query.addListener(apply);
 })();

@@ -17,11 +17,11 @@
   <link rel="alternate" hreflang="es-419" href="https://psicontrole.app.br/es-419/">
   <link rel="alternate" hreflang="en" href="https://psicontrole.app.br/en/">
   <link rel="icon" href="../assets/img/brand/app-icon.png">
-  <link rel="stylesheet" href="../styles.css?v=landing-1.2.0">
-  <link rel="stylesheet" href="../landing-appearance.css?v=20261221">
+  <link rel="stylesheet" href="../styles.css?v=20261221b">
+  <link rel="stylesheet" href="../landing-appearance.css?v=20261221b">
   <meta name="color-scheme" content="light dark">
-  <script src="../assets/js/config.js?v=marketing-v2" defer></script>
-  <script src="../assets/js/site.js?v=marketing-v2" defer></script>
+  <script src="../assets/js/config.js?v=20261221b" defer></script>
+  <script src="../assets/js/site.js?v=20261221b" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#contenido">Ir al contenido</a>
@@ -88,12 +88,15 @@
       <p class="demo-note" id="demo-note">Gratis con hasta 7 pacientes, con todas las funciones. Las preguntas requieren iOS 27 y Apple Intelligence. La grabación usa datos ficticios.</p>
       <details><summary>Leer la demostración</summary><p>Pregunta y la app responde: «¿Qué pagos tengo pendientes?». Tu día en una pantalla: citas, recordatorios y el mes. Reprograma deslizando, o cancela con opción de deshacer. Dicta la nota de la sesión; el dictado se hace en el propio dispositivo. Gratis con hasta 7 pacientes; suscripción para más pacientes, en el iPhone y el Mac. La grabación usa datos ficticios.</p></details>
     </div>
-    <video class="product-demo" controls playsinline preload="none" poster="../assets/video/es-ES/poster.jpg" data-poster-dark="../assets/video/es-ES/poster-dark.jpg" width="886" height="1920" aria-labelledby="demo-title" aria-describedby="demo-note">
+    <video class="product-demo" controls playsinline preload="none" poster="../assets/video/es-ES/poster.jpg" data-poster-light="../assets/video/es-ES/poster.jpg" data-poster-dark="../assets/video/es-ES/poster-dark.jpg" width="886" height="1920" aria-labelledby="demo-title" aria-describedby="demo-note">
       <source media="(prefers-color-scheme: dark)" src="../assets/video/es-ES/demo-dark.mp4" type="video/mp4">
       <source src="../assets/video/es-ES/demo.mp4" type="video/mp4">
       <track kind="captions" src="../assets/video/es-ES/captions.vtt" srclang="es" label="es-ES">
       <a href="../assets/video/es-ES/demo.mp4">Tu navegador no puede reproducir este vídeo. Descarga la demostración.</a>
     </video>
+    <script data-poster-first>/* Dark poster before the first paint (site.js handles later changes). */
+      (function (v) { if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) v.setAttribute("poster", v.getAttribute("data-poster-dark")); })(document.currentScript.previousElementSibling);
+    </script>
   </section>
   <!-- campaign-demo:end -->
 
