@@ -2106,47 +2106,68 @@ video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline
   }
 }
 
-/* Appearance picker (assets/js/theme.js): Automático, Claro, Escuro. */
+/* Appearance picker (assets/js/theme.js): Automático, Claro, Escuro.
+   Same box as .lang-switch (border, 12px radius, 5px padding, shadow), so both sit as a pair;
+   each button is as tall as an active language (27.7px, 26.7px up to 680px, 25.5px up to 390px). */
 .theme-switch {
   display: inline-flex;
   align-items: center;
   gap: 2px;
-  padding: 3px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  background: var(--color-surface);
+  padding: 5px;
+  border: 1px solid rgba(23, 33, 43, 0.1);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.82);
+  box-shadow: 0 6px 20px rgba(24, 53, 68, 0.05);
 }
 
 .theme-switch button {
   display: inline-grid;
   place-items: center;
-  width: 28px;
-  height: 28px;
+  width: 30px;
+  height: 27.7px;
   padding: 0;
   border: 0;
-  border-radius: 6px;
+  border-radius: 8px;
   color: var(--color-secondary);
   background: transparent;
   cursor: pointer;
+  transition: color 180ms ease, background 180ms ease;
 }
 
 .theme-switch button svg {
-  width: 16px;
-  height: 16px;
+  width: 15px;
+  height: 15px;
 }
 
-.theme-switch button:hover {
+.theme-switch button:hover,
+.theme-switch button[aria-pressed="true"] {
   color: var(--color-primary-strong);
 }
 
 .theme-switch button[aria-pressed="true"] {
-  color: var(--color-primary-strong);
   background: var(--color-mist);
 }
 
 .theme-switch button:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 1px;
+}
+
+@media (max-width: 680px) {
+  .theme-switch {
+    padding: 4px;
+  }
+
+  .theme-switch button {
+    width: 28px;
+    height: 26.7px;
+  }
+}
+
+@media (max-width: 390px) {
+  .theme-switch button {
+    height: 25.5px;
+  }
 }
 
 @media (max-width: 600px) {

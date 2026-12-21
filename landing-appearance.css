@@ -52,6 +52,7 @@
 
   :root:not([data-theme="light"]) .site-footer,
 :root:not([data-theme="light"]) .lang-switch,
+:root:not([data-theme="light"]) .theme-switch,
 :root:not([data-theme="light"]) .button-secondary,
 :root:not([data-theme="light"]) code,
 :root:not([data-theme="light"]) .privacy-point,
@@ -196,6 +197,7 @@
 
 :root[data-theme="dark"] .site-footer,
 :root[data-theme="dark"] .lang-switch,
+:root[data-theme="dark"] .theme-switch,
 :root[data-theme="dark"] .button-secondary,
 :root[data-theme="dark"] code,
 :root[data-theme="dark"] .privacy-point,

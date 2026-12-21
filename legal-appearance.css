@@ -42,6 +42,7 @@
 
   :root:not([data-theme="light"]) .legal-card,
 :root:not([data-theme="light"]) .lang-switch,
+:root:not([data-theme="light"]) .theme-switch,
 :root:not([data-theme="light"]) .nav-download,
 :root:not([data-theme="light"]) code {
     background: var(--color-surface);
@@ -93,6 +94,7 @@
 
 :root[data-theme="dark"] .legal-card,
 :root[data-theme="dark"] .lang-switch,
+:root[data-theme="dark"] .theme-switch,
 :root[data-theme="dark"] .nav-download,
 :root[data-theme="dark"] code {
     background: var(--color-surface);
