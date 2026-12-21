@@ -2085,3 +2085,23 @@ video:focus-visible, summary:focus-visible { outline: 3px solid #346b84; outline
   color: var(--color-secondary);
   font-size: 0.9rem;
 }
+
+/* 1.3.0 highlights: the store images, each with its own headline. */
+.highlight-gallery {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.highlight-card {
+  margin: 0;
+}
+.highlight-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: var(--shadow-card);
+}
+@media (max-width: 720px) {
+  .highlight-gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
